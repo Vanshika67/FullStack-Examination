@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Admin Dashboard - MyStore</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Admin Dashboard</h1>
+<p class="message" th:if="${message}" th:text="${message}"></p>
+<p th:text="'Products: ' + ${productCount}"></p>
+<p th:text="'Orders: ' + ${orderCount}"></p>
+<p><a th:href="@{/admin/products}">Manage products</a></p>
+<p><a th:href="@{/admin/orders}">Manage orders</a></p>
+</body>
+</html>
