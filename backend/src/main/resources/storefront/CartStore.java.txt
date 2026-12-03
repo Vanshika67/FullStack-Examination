@@ -1,0 +1,25 @@
+package com.example.store;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.stereotype.Component;
+
+@Component
+public class CartStore {
+
+    // customerId -> (productId -> quantity)
+    private final Map<Long, Map<Long, Integer>> carts = new ConcurrentHashMap<>();
+
+    public void add(long customerId, long productId, int quantity) {
+        carts.computeIfAbsent(customerId, id -> new ConcurrentHashMap<>())
+                .merge(productId, quantity, Integer::sum);
+    }
+
+    public Map<Long, Integer> get(long customerId) {
+        return Map.copyOf(carts.getOrDefault(customerId, Map.of()));
+    }
+
+    public void clear(long customerId) {
+        carts.remove(customerId);
+    }
+}

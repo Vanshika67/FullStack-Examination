@@ -1,0 +1,30 @@
+package com.example.store;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class AccountController {
+
+    public record NewAccount(String name, String email) {
+    }
+
+    private final AccountStore accounts;
+
+    public AccountController(AccountStore accounts) {
+        this.accounts = accounts;
+    }
+
+    @PostMapping("/api/accounts")
+    public AccountStore.Account register(@RequestBody NewAccount request) {
+        return accounts.create(request.name(), request.email());
+    }
+
+    @GetMapping("/api/accounts/{id}")
+    public AccountStore.Account one(@PathVariable("id") long id) {
+        return accounts.find(id);
+    }
+}

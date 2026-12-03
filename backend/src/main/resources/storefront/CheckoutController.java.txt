@@ -1,0 +1,21 @@
+package com.example.store;
+
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class CheckoutController {
+
+    private final OrderStore orders;
+
+    public CheckoutController(OrderStore orders) {
+        this.orders = orders;
+    }
+
+    /** Simulated payment: no real payment provider is used. */
+    @PostMapping("/api/checkout/{orderId}")
+    public OrderStore.Order pay(@PathVariable("orderId") long orderId) {
+        return orders.markPaid(orderId);
+    }
+}

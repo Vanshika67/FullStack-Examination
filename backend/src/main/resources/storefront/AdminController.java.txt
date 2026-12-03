@@ -1,0 +1,23 @@
+package com.example.store;
+
+import java.util.Map;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class AdminController {
+
+    private final ProductStore products;
+    private final AccountStore accounts;
+
+    public AdminController(ProductStore products, AccountStore accounts) {
+        this.products = products;
+        this.accounts = accounts;
+    }
+
+    // Demo only: add login/authorization before using this in a real shop.
+    @GetMapping("/api/admin/summary")
+    public Map<String, Integer> summary() {
+        return Map.of("products", products.findAll().size(), "accounts", accounts.count());
+    }
+}
