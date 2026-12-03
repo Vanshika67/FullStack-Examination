@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<body>
+<nav th:fragment="nav">
+    <a th:href="@{/}">MyStore</a>
+    <a th:href="@{/products}">Products</a>
+    <a th:href="@{/cart}">Cart</a>
+    <a th:href="@{/orders}">My Orders</a>
+    <a th:href="@{/admin}" th:if="${session.role == 'ADMIN'}">Admin</a>
+    <a th:href="@{/register}" th:if="${session.userId == null}">Register</a>
+    <a th:href="@{/login}" th:if="${session.userId == null}">Login</a>
+    <form class="inline" th:if="${session.userId != null}" th:action="@{/logout}" method="post">
+        <span th:text="${session.userName}"></span>
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+</body>
+</html>

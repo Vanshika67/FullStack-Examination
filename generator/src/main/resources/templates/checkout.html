@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Checkout - MyStore</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Checkout</h1>
+<p class="message" th:if="${message}" th:text="${message}"></p>
+<p th:text="'Order #' + ${order.id} + ', amount Rs. ' + ${#numbers.formatDecimal(order.total, 1, 2)}"></p>
+<form th:if="${order.status == 'PLACED'}" th:action="@{/checkout/{id}/pay(id=${order.id})}" method="post">
+    <select name="method">
+        <option value="UPI">UPI (mock)</option>
+        <option value="CARD">Card (mock)</option>
+        <option value="COD">Cash on delivery</option>
+    </select>
+    <button type="submit">Confirm payment</button>
+</form>
+<p th:unless="${order.status == 'PLACED'}">This order has already been processed.</p>
+</body>
+</html>

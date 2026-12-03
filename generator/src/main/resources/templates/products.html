@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Products - MyStore</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Products</h1>
+<p class="message" th:if="${message}" th:text="${message}"></p>
+<table>
+    <tr><th>Name</th><th>Description</th><th>Price (Rs.)</th><th></th></tr>
+    <tr th:each="p : ${products}">
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.description}"></td>
+        <td th:text="${#numbers.formatDecimal(p.price, 1, 2)}"></td>
+        <td>
+            <form th:action="@{/cart/add/{id}(id=${p.id})}" method="post">
+                <button type="submit">Add to cart</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>My Orders - MyStore</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>My Orders</h1>
+<p class="message" th:if="${message}" th:text="${message}"></p>
+<p th:if="${orders.isEmpty()}">You have no orders yet.</p>
+<div th:each="order : ${orders}">
+    <h3 th:text="'Order #' + ${order.id} + ' - ' + ${order.status}"></h3>
+    <p th:text="${#temporals.format(order.createdAt, 'dd MMM yyyy, HH:mm')}"></p>
+    <ul>
+        <li th:each="line : ${order.lines}" th:text="${line.productName} + ' x ' + ${line.quantity}"></li>
+    </ul>
+    <p th:text="'Total: Rs. ' + ${#numbers.formatDecimal(order.total, 1, 2)}"></p>
+    <a th:if="${order.status == 'PLACED'}" th:href="@{/checkout/{id}(id=${order.id})}">Pay now</a>
+</div>
+</body>
+</html>

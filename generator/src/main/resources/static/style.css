@@ -1,0 +1,8 @@
+body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 16px; color: #222; }
+nav { display: flex; flex-wrap: wrap; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #ccc; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; }
+input, select, button { padding: 6px 10px; margin: 4px 0; }
+form.inline { display: inline; }
+.message { background: #eef6ee; padding: 10px; }
+.error { color: #b00020; }

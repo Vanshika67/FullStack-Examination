@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Order Confirmation - MyStore</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Order Confirmation</h1>
+<p class="message" th:if="${message}" th:text="${message}"></p>
+<p th:text="'Thank you. Order #' + ${order.id} + ' is ' + ${order.status} + '.'"></p>
+<p th:text="'Amount: Rs. ' + ${#numbers.formatDecimal(order.total, 1, 2)}"></p>
+<a th:href="@{/orders}">View order history</a>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Manage Orders - MyStore</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Manage Orders</h1>
+<p class="message" th:if="${message}" th:text="${message}"></p>
+<table>
+    <tr><th>Order</th><th>Total (Rs.)</th><th>Status</th></tr>
+    <tr th:each="order : ${orders}">
+        <td th:text="'#' + ${order.id}"></td>
+        <td th:text="${#numbers.formatDecimal(order.total, 1, 2)}"></td>
+        <td>
+            <form th:action="@{/admin/orders/{id}/status(id=${order.id})}" method="post">
+                <select name="status">
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"
+                            th:selected="${s == order.status}"></option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

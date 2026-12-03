@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Your Cart - MyStore</title>
+    <link rel="stylesheet" th:href="@{/style.css}"/>
+</head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<h1>Your Cart</h1>
+<p class="message" th:if="${message}" th:text="${message}"></p>
+<p th:if="${lines.isEmpty()}">Your cart is empty.</p>
+<div th:unless="${lines.isEmpty()}">
+    <table>
+        <tr><th>Product</th><th>Quantity</th><th>Subtotal (Rs.)</th><th></th></tr>
+        <tr th:each="line : ${lines}">
+            <td th:text="${line.name()}"></td>
+            <td th:text="${line.quantity()}"></td>
+            <td th:text="${#numbers.formatDecimal(line.subtotal(), 1, 2)}"></td>
+            <td>
+                <form th:action="@{/cart/remove/{id}(id=${line.productId()})}" method="post">
+                    <button type="submit">Remove</button>
+                </form>
+            </td>
+        </tr>
+    </table>
+    <p><strong th:text="'Total: Rs. ' + ${#numbers.formatDecimal(total, 1, 2)}"></strong></p>
+    <form th:action="@{/orders}" method="post">
+        <button type="submit">Place order</button>
+    </form>
+</div>
+</body>
+</html>
