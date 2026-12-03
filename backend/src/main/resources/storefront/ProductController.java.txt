@@ -1,0 +1,26 @@
+package com.example.store;
+
+import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class ProductController {
+
+    private final ProductStore products;
+
+    public ProductController(ProductStore products) {
+        this.products = products;
+    }
+
+    @GetMapping("/api/products")
+    public List<ProductStore.Product> all() {
+        return products.findAll();
+    }
+
+    @GetMapping("/api/products/{id}")
+    public ProductStore.Product one(@PathVariable("id") long id) {
+        return products.find(id);
+    }
+}

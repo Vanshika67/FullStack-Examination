@@ -1,0 +1,40 @@
+package com.example.store;
+
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+public class CartController {
+
+    public record CartItem(long productId, int quantity) {
+    }
+
+    private final CartStore carts;
+    private final ProductStore products;
+
+    public CartController(CartStore carts, ProductStore products) {
+        this.carts = carts;
+        this.products = products;
+    }
+
+    @PostMapping("/api/cart/{customerId}")
+    public Map<Long, Integer> add(@PathVariable("customerId") long customerId, @RequestBody CartItem item) {
+        if (item.quantity() < 1) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Quantity must be at least 1");
+        }
+        products.find(item.productId());
+        carts.add(customerId, item.productId(), item.quantity());
+        return carts.get(customerId);
+    }
+
+    @GetMapping("/api/cart/{customerId}")
+    public Map<Long, Integer> view(@PathVariable("customerId") long customerId) {
+        return carts.get(customerId);
+    }
+}

@@ -1,0 +1,46 @@
+package com.example.store;
+
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+public class OrderController {
+
+    private final OrderStore orders;
+    private final CartStore carts;
+    private final ProductStore products;
+    private final AccountStore accounts;
+
+    public OrderController(OrderStore orders, CartStore carts, ProductStore products, AccountStore accounts) {
+        this.orders = orders;
+        this.carts = carts;
+        this.products = products;
+        this.accounts = accounts;
+    }
+
+    /** Places an order for everything in the customer's cart. */
+    @PostMapping("/api/orders/{accountId}")
+    public OrderStore.Order place(@PathVariable("accountId") long accountId) {
+        accounts.find(accountId);
+        Map<Long, Integer> cart = carts.get(accountId);
+        if (cart.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cart is empty");
+        }
+        double total = 0;
+        for (Map.Entry<Long, Integer> item : cart.entrySet()) {
+            total += products.find(item.getKey()).price() * item.getValue();
+        }
+        carts.clear(accountId);
+        return orders.create(accountId, total);
+    }
+
+    @GetMapping("/api/orders/{id}")
+    public OrderStore.Order one(@PathVariable("id") long id) {
+        return orders.find(id);
+    }
+}

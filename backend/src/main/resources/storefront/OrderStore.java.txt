@@ -1,0 +1,39 @@
+package com.example.store;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Component;
+import org.springframework.web.server.ResponseStatusException;
+
+@Component
+public class OrderStore {
+
+    public record Order(long id, long accountId, double total, String status) {
+    }
+
+    private final Map<Long, Order> orders = new ConcurrentHashMap<>();
+    private final AtomicLong nextId = new AtomicLong(1);
+
+    public Order create(long accountId, double total) {
+        Order order = new Order(nextId.getAndIncrement(), accountId, total, "PLACED");
+        orders.put(order.id(), order);
+        return order;
+    }
+
+    public Order find(long id) {
+        Order order = orders.get(id);
+        if (order == null) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found");
+        }
+        return order;
+    }
+
+    public Order markPaid(long id) {
+        Order old = find(id);
+        Order paid = new Order(old.id(), old.accountId(), old.total(), "PAID");
+        orders.put(id, paid);
+        return paid;
+    }
+}
